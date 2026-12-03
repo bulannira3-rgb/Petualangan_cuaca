@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Petualangan Cuaca</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1932;--gold:#ffd46b;--mint:#7de1c1;--sky:#5ab8f7;--text:#c6d8ec;--line:#ffffff24;--card:#ffffff0f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#0b1932,#173858 55%,#1f5876);background-attachment:fixed;line-height:1.6}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(2px 2px at 10% 20%,#fff 50%,transparent),radial-gradient(2px 2px at 70% 30%,#fff 50%,transparent),radial-gradient(1px 1px at 45% 70%,#fff 50%,transparent);background-size:280px 240px}
+button{font:inherit;cursor:pointer;border:0;color:inherit}a{color:inherit}
+nav{position:sticky;top:0;z-index:5;background:#0b1932ee;border-bottom:1px solid var(--line)}
+.navin{max-width:1040px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:18px;margin-right:auto}
+.tabs{display:flex;gap:6px;overflow-x:auto;max-width:100%}
+.tab{background:none;padding:8px 13px;border-radius:30px;font-weight:800;font-size:14px;white-space:nowrap}
+.tab.on{background:var(--gold);color:#253650}
+main{position:relative;max-width:1040px;margin:auto;padding:24px 16px 50px}
+.page{display:none}.page.on{display:block;animation:in .35s}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.panel{border:1px solid var(--line);background:var(--card);border-radius:26px;padding:clamp(18px,4vw,38px);margin-bottom:20px}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;font-weight:900;font-size:12px;color:#9fe7ff}
+h1{font-size:clamp(40px,8vw,74px);line-height:.98;margin:10px 0 14px;font-weight:900;letter-spacing:-2px}
+h2{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:8px 0 10px;font-weight:900}h3{margin:6px 0}
+.gold{color:var(--gold)}.lead{color:var(--text);max-width:640px}
+.btn{padding:13px 21px;border-radius:15px;font-weight:900;display:inline-flex;gap:8px;text-decoration:none;transition:.18s}
+.btn:hover{transform:translateY(-2px)}.primary{background:var(--gold);color:#253650;box-shadow:0 6px 0 #d49f36}
+.secondary{background:#ffffff18;border:1px solid var(--line)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}
+.art{height:270px;display:grid;place-items:center}
+.planet{width:220px;height:220px;border-radius:50%;background:linear-gradient(145deg,#68d6e8,#3778c9 60%,#294c8d);box-shadow:inset -28px -25px 0 #143d6b,0 0 60px #4dc5df66;display:grid;place-items:center;font-size:100px;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;margin-top:20px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:20px;text-align:left}
+.card p{margin:4px 0;color:var(--text);font-size:14px}.icon{font-size:36px}
+button.card{transition:.2s}button.card:hover:not(:disabled){transform:translateY(-4px);background:#ffffff1c}button:disabled{cursor:default}
+.card.locked{opacity:.55}
+details{border:1px solid var(--line);background:var(--card);border-radius:16px;margin-top:12px;padding:4px 18px}
+summary{cursor:pointer;font-weight:900;font-size:18px;padding:12px 0}details p,details li{color:var(--text)}
+.video{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#06101f;margin-top:20px;border:1px solid var(--line)}
+.video iframe,.video .poster{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poster{display:grid;place-items:center;background:#06101f center/cover;text-decoration:none}
+.play{background:var(--gold);color:#253650;border-radius:40px;padding:14px 26px;font-weight:900;box-shadow:0 8px 30px #0008}
+.frame{width:100%;height:75vh;min-height:520px;border:0;border-radius:18px;background:#fff;margin-top:18px}
+.hud{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pill{background:#ffffff17;border:1px solid var(--line);border-radius:30px;padding:7px 13px;font-weight:800;font-size:13px}
+.bar{height:9px;background:#ffffff17;border-radius:20px;overflow:hidden;margin:14px 0}.bar div{height:100%;background:linear-gradient(90deg,var(--mint),var(--sky))}
+.scene{height:100px;border-radius:18px;background:linear-gradient(#7cc9f3,#c6efff 62%,#80c88c 63%,#419e74);display:flex;justify-content:space-around;align-items:center;font-size:44px;margin-bottom:18px}
+.question{font-size:clamp(20px,4vw,27px);line-height:1.3;font-weight:900;margin:8px 0 18px}
+.answer{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-weight:800;padding:13px 15px;margin-top:10px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.answer:hover:not(:disabled){background:#ffffff22}.answer b{width:32px;height:32px;border-radius:10px;background:#ffffff18;display:grid;place-items:center;flex-shrink:0}
+.answer.correct{border-color:#67e0b1;background:#1b725d88}.answer.wrong{border-color:#ff9aa9;background:#913a4b77}
+.feedback{margin-top:14px;padding:14px;border-radius:14px;background:#ffffff14}
+.center{text-align:center}.score{font-size:62px;font-weight:900;color:var(--gold);margin:0}
+.small{font-size:13px;color:#b5cbe2}
+footer{position:relative;text-align:center;padding:20px 16px 34px;font-size:13px;color:#b5cbe2}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.art{order:-1;height:190px}.planet{width:155px;height:155px;font-size:70px}.brand{width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<nav><div class="navin"><div class="brand">🌦️ Petualangan Cuaca</div><div class="tabs">
+<button class="tab" data-p="beranda">Beranda</button><button class="tab" data-p="materi">Materi</button><button class="tab" data-p="video">Video</button><button class="tab" data-p="game">Game</button><button class="tab" data-p="kuis">Kuis</button><button class="tab" data-p="tim">Tim</button></div></div></nav>
+<main>
+<section class="page" id="beranda">
+<div class="panel hero"><div><div class="eyebrow">Media pembelajaran IPS • Kelas 8 SMP</div><h1>PETUALANGAN<br><span class="gold">CUACA</span></h1><p class="lead">Awan berkumpul, angin berhembus, dan sebuah misi menanti. Pelajari materinya, tonton videonya, mainkan gamenya, lalu taklukkan kuisnya!</p><div class="row"><button class="btn primary" onclick="go('materi')">▶ Mulai belajar</button><button class="btn secondary" onclick="go('video')">🎬 Tonton video</button></div></div><div class="art"><div class="planet">🌦️</div></div></div>
+<div class="panel"><div class="eyebrow">Alur belajar</div><h2>4 langkah menjadi Penjaga Cuaca</h2><div class="grid">
+<button class="card" onclick="go('materi')"><div class="icon">📖</div><h3>1. Baca materi</h3><p>Kenali konsep dasar cuaca.</p></button>
+<button class="card" onclick="go('video')"><div class="icon">🎬</div><h3>2. Tonton video</h3><p>Pahami lewat tayangan.</p></button>
+<button class="card" onclick="go('game')"><div class="icon">🗺️</div><h3>3. Main game</h3><p>15 misi di 3 wilayah.</p></button>
+<button class="card" onclick="go('kuis')"><div class="icon">🏆</div><h3>4. Ikuti kuis</h3><p>Uji pemahamanmu di ZEP Quiz.</p></button></div></div>
+<div class="panel"><div class="eyebrow">Tujuan pembelajaran</div><h2>Setelah belajar, kamu dapat:</h2><ul class="lead"><li>menjelaskan pengertian cuaca dan unsur-unsurnya;</li><li>mengenali alat ukur cuaca dan jenis awan;</li><li>menjelaskan proses terjadinya hujan;</li><li>menentukan tindakan yang tepat menghadapi dampak cuaca.</li></ul></div>
+</section>
+
+<section class="page" id="materi"><div class="panel"><div class="eyebrow">Bekal penjelajah</div><h2>Materi <span class="gold">Cuaca</span></h2><p class="lead">Ketuk setiap judul untuk membuka materi.</p>
+<details open><summary>🌤️ Apa itu cuaca?</summary><p>Cuaca adalah keadaan udara pada waktu dan tempat tertentu, misalnya cerah, mendung, hujan, atau berangin. Cuaca dapat berubah dalam hitungan jam. <b>Iklim</b> adalah rata-rata cuaca suatu wilayah dalam jangka panjang. Sebagian besar peristiwa cuaca terjadi di lapisan <b>troposfer</b>.</p></details>
+<details><summary>🌡️ Unsur cuaca dan alat ukurnya</summary><ul><li>Suhu udara: <b>termometer</b></li><li>Tekanan udara: <b>barometer</b></li><li>Kecepatan angin: <b>anemometer</b></li><li>Kelembapan udara: <b>higrometer</b></li><li>Curah hujan: <b>ombrometer</b></li></ul></details>
+<details><summary>☁️ Awan, angin, dan petir</summary><p><b>Angin</b> adalah udara yang bergerak, umumnya dari daerah bertekanan tinggi ke daerah bertekanan rendah. Awan <b>cumulonimbus</b> menjulang tinggi dan dapat membawa hujan lebat, petir, serta angin kencang. Kilat terlihat lebih dulu daripada suara petir karena cahaya merambat lebih cepat daripada suara.</p></details>
+<details><summary>🌧️ Proses terjadinya hujan</summary><ol><li><b>Penguapan:</b> air berubah menjadi uap karena panas matahari.</li><li><b>Pengembunan:</b> uap air naik, mendingin, lalu membentuk awan.</li><li><b>Hujan:</b> titik air membesar, menjadi berat, lalu jatuh ke bumi.</li></ol></details>
+<details><summary>🛟 Dampak cuaca dan cara menghadapinya</summary><ul><li>Hujan lama dapat memicu banjir dan tanah longsor.</li><li>Saat ada petir, berlindunglah di dalam bangunan yang aman, jauhi pohon dan lapangan.</li><li>Saat panas terik, minum cukup air dan kurangi aktivitas berat.</li><li>Cegah banjir dengan membersihkan saluran air dan menjaga daerah resapan.</li><li>Prakiraan cuaca membantu petani menentukan waktu tanam dan panen.</li></ul></details>
+<div class="row"><button class="btn primary" onclick="go('video')">Lanjut ke video →</button></div></div></section>
+
+<section class="page" id="video"><div class="panel"><div class="eyebrow">Video pembelajaran</div><h2>Petualangan Cuaca</h2><p class="lead">Tonton sampai selesai dan catat hal-hal penting sebelum bermain.</p><div class="video" id="player"></div>
+<div class="row"><a class="btn secondary" href="https://youtu.be/CCy_0rXny9I" target="_blank" rel="noopener">↗ Buka di YouTube</a><button class="btn primary" onclick="go('game')">Lanjut ke game →</button></div></div>
+<div class="panel"><h3>📝 Pikirkan sambil menonton</h3><ul class="lead"><li>Apa saja keadaan cuaca yang kamu temui minggu ini?</li><li>Bagaimana cuaca memengaruhi kegiatanmu?</li><li>Apa yang akan kamu lakukan jika hujan deras disertai petir?</li></ul></div></section>
+
+<section class="page" id="game"><div id="screen"></div></section>
+
+<section class="page" id="kuis"><div class="panel center"><div class="icon" style="font-size:72px">🏆</div><div class="eyebrow">Tantangan akhir</div><h2>Kuis <span class="gold">ZEP Quiz</span></h2><p class="lead" style="margin:auto">Sudah siap? Kerjakan dengan jujur dan teliti. Ikuti petunjuk yang muncul di halaman kuis.</p>
+<div class="row" style="justify-content:center"><a class="btn primary" href="https://quiz.zep.us/id/play/4Pa9wK" target="_blank" rel="noopener">🚀 Mulai kuis</a><button class="btn secondary" onclick="embedQuiz()">Tampilkan di halaman ini</button></div><p class="small">Jika kuis tidak muncul di halaman ini, gunakan tombol “Mulai kuis”. Diperlukan koneksi internet.</p><div id="quizbox"></div></div></section>
+
+<section class="page" id="tim"><div class="panel"><div class="eyebrow">Kelompok 2 • TIPS 3A</div><h2>Tim <span class="gold">Pengembang</span></h2><p class="lead">Mata kuliah Media Pembelajaran IPS</p><div class="grid">
+<div class="card"><div class="icon">🧑‍🎓</div><h3>Kahfi Shodiqul Hasani</h3></div><div class="card"><div class="icon">🧑‍🎓</div><h3>Risna Eka Ayu Lestari</h3></div><div class="card"><div class="icon">🧑‍🎓</div><h3>Aska Husniyatul Khotimah</h3></div><div class="card"><div class="icon">🧑‍🎓</div><h3>Dinda Natazza Putrieni</h3></div><div class="card"><div class="icon">🧑‍🎓</div><h3>Dharojatul Mak'wa</h3></div><div class="card"><div class="icon">🧑‍🎓</div><h3>Shafa Kamilatun Neha A</h3></div>
+</div></div></section>
+</main><footer>Petualangan Cuaca • Media Pembelajaran IPS Kelas 8</footer>
+<script>
+const questions=[
+{level:1,q:'Apa yang dimaksud dengan cuaca?',a:['Keadaan udara pada waktu dan tempat tertentu','Keadaan bumi selama jutaan tahun','Perubahan bentuk tanah','Pergerakan manusia'],correct:0,why:'Cuaca adalah keadaan atmosfer pada waktu dan wilayah tertentu, seperti cerah, mendung, hujan, atau berangin.'},
+{level:1,q:'Alat untuk mengukur suhu udara disebut ....',a:['Barometer','Termometer','Anemometer','Higrometer'],correct:1,why:'Termometer mengukur suhu. Barometer mengukur tekanan udara, anemometer mengukur kecepatan angin, dan higrometer mengukur kelembapan.'},
+{level:1,q:'Di lapisan atmosfer manakah sebagian besar fenomena cuaca terjadi?',a:['Stratosfer','Mesosfer','Troposfer','Termosfer'],correct:2,why:'Troposfer adalah lapisan atmosfer paling bawah, tempat awan, hujan, angin, dan fenomena cuaca berlangsung.'},
+{level:1,q:'Awan yang dapat berkembang menjadi badai dan membawa hujan lebat adalah ....',a:['Cirrus','Cumulonimbus','Cirrostratus','Altocumulus'],correct:1,why:'Awan cumulonimbus tumbuh menjulang dan dapat menimbulkan hujan lebat, petir, serta angin kencang.'},
+{level:1,q:'Cuaca dengan langit terang dan matahari bersinar disebut ....',a:['Mendung','Hujan','Cerah','Berkabut'],correct:2,why:'Cuaca cerah ditandai oleh sinar matahari yang relatif kuat dan sedikit tutupan awan.'},
+{level:2,q:'Bagaimana hujan terbentuk?',a:['Uap air mengembun membentuk awan, lalu jatuh sebagai titik air','Tanah berubah menjadi air','Cahaya matahari berubah menjadi air','Angin berhenti bergerak'],correct:0,why:'Air menguap, naik, mendingin, lalu mengembun menjadi awan. Tetes air yang membesar dan cukup berat akan jatuh sebagai hujan.'},
+{level:2,q:'Alat yang digunakan untuk mengukur kecepatan angin adalah ....',a:['Termometer','Anemometer','Barometer','Ombrometer'],correct:1,why:'Anemometer digunakan untuk mengukur kecepatan angin.'},
+{level:2,q:'Mengapa kilat terlihat sebelum suara petir terdengar?',a:['Cahaya merambat lebih cepat daripada suara','Suara merambat lebih cepat daripada cahaya','Petir selalu terjadi lebih dahulu beberapa menit','Awan bergerak lebih cepat'],correct:0,why:'Cahaya sampai ke mata jauh lebih cepat daripada suara sampai ke telinga, sehingga kilat terlihat lebih dahulu.'},
+{level:2,q:'Saat hujan deras disertai petir, tindakan paling aman adalah ....',a:['Berteduh di bawah pohon tinggi','Bermain di lapangan','Masuk ke bangunan yang aman','Berdiri di tempat terbuka'],correct:2,why:'Cari perlindungan di bangunan tertutup yang aman dan jauhi area terbuka, pohon, serta benda yang mudah menghantarkan listrik.'},
+{level:2,q:'Angin adalah ....',a:['Udara yang bergerak','Air yang mengalir','Awan yang berpindah','Panas matahari'],correct:0,why:'Angin merupakan gerakan udara, umumnya dari daerah bertekanan tinggi menuju daerah bertekanan lebih rendah.'},
+{level:3,q:'Hujan turun terus-menerus dalam waktu lama. Dampak yang mungkin terjadi adalah ....',a:['Kekeringan','Banjir dan tanah longsor','Gempa bumi','Gunung meletus'],correct:1,why:'Curah hujan berlebihan dapat membuat sungai meluap, tanah jenuh air, dan meningkatkan risiko banjir serta longsor.'},
+{level:3,q:'Mengapa petani perlu mengetahui prakiraan cuaca?',a:['Membantu menentukan waktu tanam dan kegiatan pertanian','Menentukan warna tanaman','Mengubah musim','Menghentikan hujan'],correct:0,why:'Prakiraan cuaca membantu petani merencanakan penanaman, penyiraman, pemupukan, dan panen.'},
+{level:3,q:'Prakiraan cuaca adalah ....',a:['Perkiraan kondisi cuaca pada waktu mendatang','Catatan jumlah penduduk','Pengukuran kedalaman laut','Perubahan bentuk bumi'],correct:0,why:'Prakiraan cuaca memperkirakan kondisi atmosfer yang akan terjadi berdasarkan pengamatan dan analisis.'},
+{level:3,q:'Ketika cuaca sangat panas, tindakan yang tepat adalah ....',a:['Mengurangi minum','Memakai pakaian sangat tebal','Minum air cukup dan mengurangi aktivitas berat saat terik','Beraktivitas lama di bawah matahari'],correct:2,why:'Saat panas, jaga tubuh tetap terhidrasi dan pilih tempat teduh terutama pada waktu terik.'},
+{level:3,q:'Apa tindakan yang dapat membantu mengurangi risiko banjir?',a:['Membuang sampah ke sungai','Menebang pohon di sekitar','Membersihkan saluran air','Menutup daerah resapan air'],correct:2,why:'Saluran yang bersih membantu air mengalir. Menjaga pohon dan area resapan juga membantu mengurangi limpasan.'}
+];
+
+const levels=[{name:'Desa Cerah',desc:'Kenali dasar-dasar cuaca.',icon:'🌤️',start:0},{name:'Hutan Hujan',desc:'Hadapi awan, angin, dan badai!',icon:'🌧️',start:5},{name:'Misi Penyelamatan',desc:'Gunakan ilmu cuaca untuk menjaga bumi dan warga.',icon:'⛈️',start:10}];
+const $=id=>document.getElementById(id), KEY='petualanganCuaca';
+let picks=Array(15).fill(null), index=0;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s)&&s.length===15)picks=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(picks))}catch(e){}};
+const correct=()=>picks.filter((p,i)=>p===questions[i].correct).length;
+const done=l=>picks.slice(l*5,l*5+5).every(p=>p!==null);
+function go(p){
+ if(!document.querySelector('.page#'+p))p='beranda';
+ document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id===p));
+ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.p===p));
+ if(p==='video')loadVideo();else $('player').innerHTML='';
+ if(p==='game')renderMap();
+ window.scrollTo({top:0,behavior:'instant'});
+}
+function loadVideo(){
+ if($('player').innerHTML)return;
+ // YouTube menolak pemutar tertanam bila file dibuka langsung dari perangkat (file://)
+ $('player').innerHTML=location.protocol.startsWith('http')
+ ?'<iframe src="https://www.youtube.com/embed/CCy_0rXny9I?rel=0" title="Video pembelajaran Petualangan Cuaca" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+ :'<a class="poster" style="background-image:url(https://i.ytimg.com/vi/CCy_0rXny9I/hqdefault.jpg)" href="https://youtu.be/CCy_0rXny9I" target="_blank" rel="noopener"><span class="play">▶ Putar video di YouTube</span></a>';
+}
+function embedQuiz(){$('quizbox').innerHTML='<iframe class="frame" src="https://quiz.zep.us/id/play/4Pa9wK" title="Kuis ZEP" allow="autoplay; fullscreen"></iframe>'}
+function renderMap(){
+ const all=picks.every(p=>p!==null);
+ $('screen').innerHTML=`<div class="panel"><div class="hud"><div class="eyebrow">Peta perjalanan</div><div class="pill">⭐ ${correct()*10} poin</div></div><h2>Pilih <span class="gold">wilayah</span></h2><p class="lead">Jawab benar mendapat 10 poin. Selesaikan satu wilayah untuk membuka wilayah berikutnya.</p><div class="grid">${levels.map((l,i)=>{const open=i===0||done(i-1);return `<button class="card ${open?'':'locked'}" ${open?`onclick="startLevel(${i})"`:'disabled'}><div class="icon">${open?l.icon:'🔒'}</div><h3>${l.name}</h3><p>${l.desc}</p><p class="gold"><b>${!open?'Terkunci':done(i)?'✔ Selesai':'Masuk wilayah →'}</b></p></button>`}).join('')}</div><div class="row">${all?'<button class="btn primary" onclick="renderResults()">Lihat hasil</button>':''}<button class="btn secondary" onclick="restart()">↻ Ulang dari awal</button></div></div>`;
+}
+function startLevel(l){const s=levels[l].start;const n=picks.slice(s,s+5).indexOf(null);if(n<0){index=s}else index=s+n;renderQuestion()}
+function renderQuestion(){
+ const q=questions[index],l=levels[q.level-1],p=picks[index],answered=p!==null;
+ const end=index%5===4;
+ $('screen').innerHTML=`<div class="panel"><div class="hud"><div class="pill">${l.icon} ${l.name}</div><div class="pill">⭐ ${correct()*10}</div><div class="pill">Misi ${index+1}/15</div></div><div class="bar"><div style="width:${picks.filter(x=>x!==null).length/15*100}%"></div></div><div class="scene"><span>⛰️</span><span>☁️</span><span>${l.icon}</span><span>🌳</span></div><div class="question">${q.q}</div>${q.a.map((a,i)=>`<button class="answer ${answered&&i===q.correct?'correct':''} ${answered&&i===p&&p!==q.correct?'wrong':''}" ${answered?'disabled':''} onclick="choose(${i})"><b>${'ABCD'[i]}</b><span>${a}</span></button>`).join('')}${answered?`<div class="feedback" aria-live="polite"><strong>${p===q.correct?'✨ Jawaban benar!':'🌦️ Belum tepat.'}</strong><br>${q.why}</div>`:''}<div class="row"><button class="btn secondary" onclick="renderMap()">⟵ Peta</button>${answered?`<button class="btn primary" onclick="nextQuestion()">${index===14?'Lihat hasil':end?'Selesaikan wilayah →':'Misi berikutnya →'}</button>`:''}</div></div>`;
+}
+function choose(i){if(picks[index]!==null)return;picks[index]=i;save();renderQuestion()}
+function nextQuestion(){if(index===14)renderResults();else if(index%5===4)renderMap();else{index++;renderQuestion()}}
+function renderResults(){
+ const c=correct(),s=c*10,rank=s===150?'🌟 Master Cuaca':s>=120?'🏆 Penjaga Cuaca Hebat':s>=80?'🌈 Penjelajah Cuaca':'☁️ Calon Penjelajah';
+ $('screen').innerHTML=`<div class="panel center"><div style="font-size:80px">🏆</div><div class="eyebrow">Petualangan selesai</div><h2>${rank}</h2><p class="score">${s}<span style="font-size:22px;color:#fff"> / 150</span></p><p class="lead" style="margin:auto">${c} jawaban benar, ${15-c} perlu dipelajari lagi.</p><div class="row" style="justify-content:center"><button class="btn primary" onclick="go('kuis')">Lanjut ke kuis →</button><button class="btn secondary" onclick="restart()">↻ Main lagi</button></div></div>`;
+}
+function restart(){picks=Array(15).fill(null);index=0;save();renderMap()}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>go(t.dataset.p));
+go('beranda');
+</script></body></html>
